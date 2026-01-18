@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>央视新闻</title>
+    <link rel="image-caption" href="https://p2.ssl.qhimgs1.com/t0163dad55cbf46bfac.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+
+        .stress {
+            color: red;
+            font-weight: bolder;
+        }
+
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        /* 顶部红色栏 */
+        .cctv-header {
+            background-color: #cc0000;
+            color: white;
+            padding: 8px 0;
+        }
+
+        .header-top {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cctv-logo {
+            font-weight: bold;
+            font-size: 24px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .live-badge {
+            background-color: #ff0000;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 3px;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+
+        /* 主导航 */
+        .main-nav {
+            background-color: white;
+            border-bottom: 1px solid #eee;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-row {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 12px 0;
+        }
+
+        .nav-item {
+            margin-right: 25px;
+            margin-bottom: 8px;
+        }
+
+        .nav-item a {
+            color: #333;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+
+        .nav-item a:hover {
+            color: #cc0000;
+        }
+
+        /* 面包屑导航 */
+        .breadcrumb {
+            max-width: 1200px;
+            margin: 10px auto 0;
+            padding: 0 20px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .breadcrumb a {
+            color: #666;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: #cc0000;
+            text-decoration: underline;
+        }
+
+        /* 作者信息栏 */
+        .author-info {
+            max-width: 1200px;
+            margin: 15px auto 5px;
+            padding: 0 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .author-info-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .author-line,
+        .editor-line {
+            line-height: 1.5;
+        }
+
+        .editor-line {
+            display: flex;
+            gap: 20px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 5px;
+        }
+
+        .action-btn {
+            color: #cc0000;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 2px 0;
+            border-bottom: 1px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .action-btn:hover {
+            border-bottom-color: #cc0000;
+        }
+
+        /* 文章容器 */
+        .article-container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 40px;
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .article-title {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .article-meta {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .article-content {
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .article-content p {
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        /* 图片样式 */
+        .article-image {
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .article-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+
+        .image-caption {
+            color: #666;
+            font-size: 14px;
+            margin-top: 10px;
+            line-height: 1.5;
+        }
+
+        /* 最新推荐侧边栏 */
+        .recommendation-sidebar {
+            max-width: 1200px;
+            margin: 40px auto 30px;
+            padding: 0 20px;
+        }
+
+        .recommendation-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #cc0000;
+        }
+
+        .recommendation-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin: 0;
+        }
+
+        .ai-badges {
+            display: flex;
+            gap: 10px;
+        }
+
+        .ai-badge {
+            background-color: #f0f0f0;
+            color: #666;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .recommendation-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .recommendation-item {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .recommendation-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .rec-image {
+            width: 100%;
+            height: 160px;
+            overflow: hidden;
+        }
+
+        .rec-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .recommendation-item:hover .rec-image img {
+            transform: scale(1.05);
+        }
+
+        .rec-content {
+            padding: 20px;
+        }
+
+        .rec-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .rec-title a {
+            color: #333;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .rec-title a:hover {
+            color: #cc0000;
+        }
+
+        .rec-subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .rec-excerpt {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* 底部相关链接 */
+        .related-tags {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background-color: #f0f0f0;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .tag a {
+            color: #666;
+            text-decoration: none;
+        }
+
+        .tag a:hover {
+            color: #cc0000;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .article-container {
+                padding: 20px;
+                margin: 15px auto;
+            }
+
+            .article-title {
+                font-size: 24px;
+            }
+
+            .article-content {
+                font-size: 16px;
+            }
+
+            .nav-row {
+                justify-content: center;
+            }
+
+            .author-info-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .editor-line {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .action-buttons {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .recommendation-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .recommendation-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 顶部红色栏 -->
+    <header class="cctv-header">
+        <div class="header-top">
+            <a href="https://www.cctv.com" class="cctv-logo">央视网</a>
+            <div>
+                <span class="live-badge">直播中</span>
+                <span style="margin-left: 15px; font-size: 14px;">4K</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主导航栏 -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <!-- 第一行导航 -->
+            <div class="nav-row">
+                <div class="nav-item"><a href="https://www.cctv.com">首页</a></div>
+                <div class="nav-item"><a href="https://news.cctv.com/special/szzx/index.shtml">时政</a></div>
+                <div class="nav-item"><a href="https://news.cctv.com">新闻</a></div>
+                <div class="nav-item"><a href="https://news.cctv.com/special/pl/index.shtml">评论</a></div>
+                <div class="nav-item"><a href="https://tv.cctv.com">视频</a></div>
+                <div class="nav-item"><a href="https://jingji.cctv.com">财经</a></div>
+                <div class="nav-item"><a href="https://sports.cctv.com">体育</a></div>
+                <div class="nav-item"><a href="https://edu.cctv.com">教育</a></div>
+                <div class="nav-item"><a href="https://panda.cctv.com">熊猫</a></div>
+                <div class="nav-item"><a href="https://live.cctv.com">直播中国</a></div>
+            </div>
+
+            <!-- 第二行导航 -->
+            <div class="nav-row">
+                <div class="nav-item"><a href="https://news.cctv.com/special/df/index.shtml">地方</a></div>
+                <div class="nav-item"><a href="https://news.cctv.com/special/xczx/index.shtml">乡村振兴</a></div>
+                <div class="nav-item"><a href="https://news.cctv.com/special/stwm/index.shtml">生态</a></div>
+                <div class="nav-item"><a href="https://www.yidaiyilu.gov.cn">一带一路</a></div>
+                <div class="nav-item"><a href="https://yangbo.cctv.com">央博</a></div>
+                <div class="nav-item"><a href="https://culture.cctv.com">文化</a></div>
+                <div class="nav-item"><a href="https://travel.cctv.com">旅游</a></div>
+                <div class="nav-item"><a href="https://kejiao.cctv.com">科普</a></div>
+                <div class="nav-item"><a href="https://health.cctv.com">健康</a></div>
+                <div class="nav-item"><a href="https://news.cctv.com/special/ll/index.shtml">乐龄</a></div>
+                <div class="nav-item"><a href="https://book.cctv.com">阅读</a></div>
+                <div class="nav-item"><a href="https://news.cctv.com/special/sz/index.shtml">数智</a></div>
+                <div class="nav-item"><a href="https://news.cctv.com/special/5g/index.shtml">5G</a></div>
+                <div class="nav-item"><a href="https://chan.cctv.com">产业+</a></div>
+                <div class="nav-item"><a href="https://mall.cctv.com">央央好物</a></div>
+                <div class="nav-item"><a href="https://news.cctv.com/special/aigc/index.shtml">AIGC</a></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 面包屑导航 -->
+    <div class="breadcrumb">
+        <a href="https://www.cctv.com">首页</a> &gt;
+        <a href="https://news.cctv.com">新闻</a> &gt;
+        <a href="https://news.cctv.com/china/">新闻频道</a> &gt;
+        <a href="https://news.cctv.com/tech/">科技新闻</a>
+    </div>
+
+    <!-- 作者信息栏 -->
+    <div class="author-info">
+        <div class="author-info-container">
+            <div class="author-line">
+                <span class="author-label">（总台央视记者 高唯一）</span>
+            </div>
+            <div class="editor-line">
+                <span class="editor-label">编辑：高帅</span>
+                <span class="editor-label">责任编辑：高帅</span>
+            </div>
+            <div class="action-buttons">
+                <a href="https://www.cctv.com" class="action-btn">返回央视网首页</a>
+                <a href="https://news.cctv.com" class="action-btn">返回新闻频道</a>
+                <a href="https://www.cctv.com/special/wanghai/index.shtml" class="action-btn">望海热线</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 文章内容 -->
+    <main>
+        <article class="article-container">
+            <h1 class="article-title">扫黄行动全面展开-----转发给你喜欢嫖娼的朋友</h1>
+
+            <div class="article-meta">
+                <strong>来源：</strong>
+                <a href="https://news.cctv.com" style="color: #cc0000; text-decoration: none;">央视新闻</a>
+                <span>2026年01月18日 19:40:13</span>
+            </div>
+
+            <div class="article-content">
+                <p>在近期的社会治安专项整治行动中，某地警方雷霆出击，针对涉黄违法行为展开了集中打击。据了解，此次行动共抓获多名涉嫌嫖娼人员，有效净化了社会风气，维护了良好的公共秩序。警方发言人表示，将持续保持对各类违法犯罪活动的高压态势，为市民营造清朗生活环境。
+                </p>
+
+                <div class="article-image">
+                    <img src="2.jpg" alt="张晋涛日常照">
+                    <p class="image-caption">
+                        图：知名网黄张晋涛日常照
+                    </p>
+                </div>
+
+                <p>在行动中，一名自称是"出于同情"而涉嫌嫖娼的男子引起了警方注意。据调查，该男子姓张，在网络上以"张晋涛"的名字具有一定知名度。面对民警询问，张某辩解称，自己是听到对方"生病的母亲、负债的父亲、年幼的弟弟和破碎的家庭"后才"忍不住想帮一把"，并反复强调"只是蹭蹭，没进去"。
+                </p>
+
+                <p>然而，张某的辩解并未打消民警的疑虑。就在调查过程中，一名参与办案的民警反映，曾在某网络平台上看到过与张某外貌特征高度相似的视频内容。这一线索立即引起了警方高度重视。</p>
+
+                <p>随着调查的深入，一个令人震惊的事实浮出水面。警方发现，张某不仅涉嫌嫖娼，其真实身份更是一名长期从事非法性服务的从业者。更让办案人员吃惊的是，在进一步侦查中，警方查明张某曾在多个网络平台发布淫秽物品，数量竟高达90余万篇，其内容传播范围之广、影响之恶劣令人咋舌。
+                </p>
+
+                <div class="article-image">
+                    <img src="3.jpg" alt="张晋涛日常照">
+                    <p class="image-caption">
+                        图：知名网黄张晋涛工作照
+                    </p>
+                </div>
+
+                <p>目前，张某已被警方依法采取强制措施，案件正在进一步侦办中。警方表示，互联网不是法外之地，任何违法行为都将受到法律的严惩。同时呼吁广大网民自觉遵守法律法规，共同维护清朗网络空间。</p>
+            </div>
+        </article>
+    </main>
+
+    <!-- 最新推荐侧边栏 -->
+    <div class="recommendation-sidebar">
+        <div class="recommendation-header">
+            <h3 class="recommendation-title">最新推荐</h3>
+            <div class="ai-badges">
+                <span class="ai-badge">Ai变清晰</span>
+                <span class="ai-badge">AI变清晰</span>
+            </div>
+        </div>
+
+        <div class="recommendation-list">
+            <!-- 推荐1：西藏铁路 -->
+            <div class="recommendation-item">
+                <div class="rec-image">
+                    <img src="https://via.placeholder.com/280x160/4CAF50/FFFFFF?text=西藏铁路穿越雪山花海" alt="西藏铁路穿越雪山花海">
+                </div>
+                <div class="rec-content">
+                    <h4 class="rec-title">
+                        <a href="https://news.cctv.com/2025/12/15/ARTIQzqjX1y6g9s8m7n5p2l.html">
+                            "十四五"期间西藏铁路客货运输能力实现飞跃
+                        </a>
+                    </h4>
+                    <p class="rec-excerpt">
+                        "十四五"期间，西藏铁路版图加速扩容，拉林铁路开通运营，形成了由青藏铁路、拉日铁路、拉林铁路构成的"Y"字形主骨架，客货运输能力实现质的飞跃。2021年，西藏铁路运营里程突破1187.8公...
+                    </p>
+                </div>
+            </div>
+
+            <!-- 推荐2：阿里民族服饰秀 -->
+            <div class="recommendation-item">
+                <div class="rec-image">
+                    <img src="https://via.placeholder.com/280x160/9C27B0/FFFFFF?text=阿里民族服饰秀" alt="阿里民族服饰秀">
+                </div>
+                <div class="rec-content">
+                    <h4 class="rec-title">
+                        <a href="https://news.cctv.com/2025/12/20/ARTIabcdef123456.html">
+                            2025首届阿里民族服饰秀
+                        </a>
+                    </h4>
+                    <p class="rec-subtitle">
+                        千年象雄焕新彩——阿里文旅绘就融合富民新画卷
+                    </p>
+                    <p class="rec-excerpt">
+                        2025年，阿里地区共接待游客351万人次，实现旅游总收入34.16亿元，同比分别增长35.9%、33.4%；文化产值达9200.01万元，同比增长60.8%。阿里地区正以文旅深度融合为笔...
+                    </p>
+                </div>
+            </div>
+
+            <!-- 推荐3：新疆冬捕 -->
+            <div class="recommendation-item">
+                <div class="rec-image">
+                    <img src="https://via.placeholder.com/280x160/2196F3/FFFFFF?text=来新疆" alt="来新疆">
+                </div>
+                <div class="rec-content">
+                    <h4 class="rec-title">
+                        <a href="https://news.cctv.com/2026/01/10/ARTIxyz789012.html">
+                            来新疆 "捕捞"快乐！
+                        </a>
+                    </h4>
+                    <p class="rec-subtitle">
+                        冬季到新疆来玩雪 | 来新疆，"捕捞"快乐！
+                    </p>
+                    <p class="rec-excerpt">
+                        新疆冬捕，来了！让我们一同走进这片蓝白之境，亲手触摸冬日最鲜活的心跳，体验这场冰天雪地里独一无二的、沸腾的快乐。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 相关标签 -->
+    <div class="related-tags">
+        <div class="tags-container">
+            <div class="tag"><a href="https://news.cctv.com/china/">央视</a></div>
+            <div class="tag"><a href="https://news.cctv.com">新闻</a></div>
+            <div class="tag"><a href="https://110.baidu.com/">91</a></div>
+            <div class="tag"><a href="尤物.jpg">油物</a></div>
+            <div class="tag"><a href="肖.jpg">美女</a></div>
+        </div>
+    </div>
+
+    <script>
+        // 为所有外部链接添加安全提示（可选）
+        document.addEventListener('DOMContentLoaded', function () {
+            const externalLinks = document.querySelectorAll('a[href^="http"]');
+            externalLinks.forEach(link => {
+                if (!link.href.includes('cctv.com')) {
+                    link.setAttribute('target', '_blank');
+                    link.setAttribute('rel', 'noopener noreferrer');
+                }
+            });
+
+            // 模拟当前导航项高亮
+            const currentPath = window.location.pathname;
+            const navItems = document.querySelectorAll('.nav-item a');
+            navItems.forEach(item => {
+                if (item.href.includes('tech') || item.textContent === '科技新闻') {
+                    item.style.color = '#cc0000';
+                    item.style.fontWeight = 'bold';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
